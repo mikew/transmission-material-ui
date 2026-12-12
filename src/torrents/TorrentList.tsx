@@ -30,6 +30,8 @@ export const fields = new Set<keyof TransmissionTorrent>([
   'status',
 
   'percentDone',
+  'sizeWhenDone',
+  'leftUntilDone',
   'uploadRatio',
   'seedRatioLimit',
   'recheckProgress',

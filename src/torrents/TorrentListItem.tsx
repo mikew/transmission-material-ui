@@ -1,3 +1,4 @@
+import { CloudDownload } from '@mui/icons-material'
 import Group from '@mui/icons-material/Group'
 import Timer from '@mui/icons-material/Timer'
 import {
@@ -18,6 +19,7 @@ import { useTheme } from '@mui/material/styles'
 import { memo } from 'react'
 
 import { TorrentStatus } from '@src/api'
+import formatBytes from '@src/lib/formatBytes'
 
 interface Props {
   torrent: TransmissionTorrent
@@ -126,6 +128,12 @@ const getStatus = (torrent: TransmissionTorrent): StatusResult | null => {
             <Divider flexItem orientation="vertical" />
             <Timer fontSize="small" />
             <span>{eta}</span>
+            <Divider flexItem orientation="vertical" />
+            <CloudDownload fontSize="small" />
+            <span>
+              {formatBytes(torrent.sizeWhenDone - torrent.leftUntilDone)} /{' '}
+              {formatBytes(torrent.sizeWhenDone)}
+            </span>
           </Stack>
         ),
         // message: `Downloading from ${torrent.peersSendingToUs} of ${
@@ -146,6 +154,9 @@ const getStatus = (torrent: TransmissionTorrent): StatusResult | null => {
             <span>
               {torrent.peersGettingFromUs} / {torrent.peersConnected}
             </span>
+            <Divider flexItem orientation="vertical" />
+            <CloudDownload fontSize="small" />
+            <span>{formatBytes(torrent.sizeWhenDone)}</span>
           </Stack>
         ),
         // message: `Seeding to ${torrent.peersGettingFromUs} of ${
